@@ -1,0 +1,345 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Assistant</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #60a5fa 0%, #2563eb 80%);
+      min-height: 100vh;
+    }
+    header {
+      background: rgba(255,255,255,0.95);
+      box-shadow: 0 2px 8px rgba(37,99,235,0.10);
+      border-bottom: 0;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #2563eb;
+    }
+    header button {
+      background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 100%);
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 500;
+      box-shadow: 0 2px 8px rgba(59,130,246,0.15);
+      cursor: pointer;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    header button:hover {
+      background: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%);
+      box-shadow: 0 4px 12px rgba(37,99,235,0.22);
+    }
+    .hero {
+      position: relative;
+      height: 210px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 6px 32px rgba(59,130,246,0.12);
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.85) blur(1px);
+    }
+    .hero h2 {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: rgba(37,99,235,0.45);
+      letter-spacing: 1.5px;
+      text-shadow: 0 2px 12px rgba(30, 64, 175, 0.25);
+    }
+    main {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding: 2rem 1rem;
+      max-width: 1050px;
+      margin: auto;
+      align-items: flex-start;
+    }
+    .card {
+      background: rgba(255,255,255,0.97);
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(59,130,246,0.16);
+      padding: 1.4rem 1.2rem;
+      flex: 1 1 340px;
+      min-width: 300px;
+      border: none;
+      transition: box-shadow 0.25s;
+    }
+    .card:hover {
+      box-shadow: 0 6px 32px rgba(37,99,235,0.20);
+    }
+    .chat-box {
+      height: 410px;
+      display: flex;
+      flex-direction: column;
+      background: #f4f7fe;
+      border-radius: 12px;
+      box-shadow: 0 1px 8px rgba(59,130,246,0.07);
+      margin-bottom: 8px;
+      border: 1px solid #e0e7ff;
+    }
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.7rem 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .message {
+      margin: 0.2rem 0;
+      padding: 0.6rem 1rem;
+      border-radius: 16px;
+      max-width: 75%;
+      font-size: 1rem;
+      line-height: 1.5;
+      box-shadow: 0 2px 8px rgba(59,130,246,0.07);
+      word-break: break-word;
+      position: relative;
+      transition: background 0.2s;
+    }
+    .user {
+      background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
+      color: white;
+      margin-left: auto;
+      align-self: flex-end;
+      border-bottom-right-radius: 3px;
+    }
+    .bot {
+      background: #e0e7ff;
+      color: #222;
+      margin-right: auto;
+      align-self: flex-start;
+      border-bottom-left-radius: 3px;
+    }
+    .input-area {
+      display: flex;
+      gap: 0.7rem;
+      border-top: 1px solid #e0e7ff;
+      padding: 0.7rem;
+      background: #f1f5fa;
+      border-radius: 0 0 12px 12px;
+    }
+    .input-area input {
+      flex: 1;
+      padding: 0.55rem 1rem;
+      border: 1px solid #60fa96;
+      border-radius: 24px;
+      font-size: 1rem;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(59,130,246,0.04);
+      transition: border-color 0.2s;
+    }
+    .input-area input:focus {
+      border-color: #2563eb;
+      outline: none;
+    }
+    .input-area button {
+      background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
+      color: white;
+      border: none;
+      padding: 0.5rem 1.4rem;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 500;
+      box-shadow: 0 2px 8px rgba(59,130,246,0.10);
+      cursor: pointer;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    .input-area button:hover {
+      background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+      box-shadow: 0 4px 14px rgba(37,99,235,0.18);
+    }
+    .service {
+      border: none;
+      box-shadow: 0 1px 4px rgba(59,130,246,0.07);
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 0.7rem;
+      background: #f1f5fa;
+      font-size: 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-weight: 500;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.23rem 0.7rem;
+      border-radius: 15px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-left: 12px;
+      box-shadow: 0 1px 4px rgba(59,130,246,0.07);
+      letter-spacing: 0.5px;
+    }
+    .open {
+      background: linear-gradient(90deg, #bbf7d0 0%, #4ade80 100%);
+      color: #166534;
+      border: 1px solid #22c55e;
+    }
+    .closed {
+      background: linear-gradient(90deg, #fecaca 0%, #f87171 100%);
+      color: #991b1b;
+      border: 1px solid #ef4444;
+    }
+    h3 {
+      color: #2563eb;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 700px) {
+      main { flex-direction: column; gap: 1.2rem; padding: 1rem 0.3rem;}
+      .card { min-width: unset; margin-bottom: 1.2rem;}
+      .hero { height: 120px; }
+      .hero h2 { font-size: 1.2rem; }
+    }
+    .text-center { text-align: center; color: #2563eb; font-weight: 500;}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>📖 Campus Assistant</h1>
+    <button id="toggleChat">Ask Assistant</button>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <img src="campus-hero.jpg" alt="Campus" />
+    <h2>Smart Campus Assistant</h2>
+  </section>
+
+  <!-- Main -->
+  <main>
+    <!-- Chat -->
+    <div class="card">
+      <div id="chatArea" class="chat-box" style="display: none;">
+        <div id="messages" class="messages">
+          <div class="message bot">👋 Hi! I'm your Campus Assistant. Ask me about dining, library, gym, schedules, or admin services.</div>
+        </div>
+        <div class="input-area">
+          <input id="userInput" type="text" placeholder="Ask me something..." />
+          <button id="sendBtn">Send</button>
+        </div>
+      </div>
+      <div id="chatPlaceholder" class="text-center">Click "Ask Assistant" to start chatting.</div>
+    </div>
+
+    <!-- Services -->
+    <div class="card">
+      <h3>🌐 Campus Services</h3>
+      <div class="service">
+        Main Cafeteria <span class="badge open">Open</span>
+        <p>7:00 AM - 9:00 PM</p>
+      </div>
+      <div class="service">
+        Library <span class="badge open">Open</span>
+        <p>7:00 AM - 2:00 AM</p>
+      </div>
+      <div class="service">
+        Campus Store <span class="badge closed">Closed</span>
+        <p>8:00 AM - 7:00 PM</p>
+      </div>
+      <div class="service">
+        Gym <span class="badge open">Open</span>
+        <p>6:00 AM - 10:00 PM</p>
+      </div>
+      <div class="service">
+        Admin Office <span class="badge closed">Closed</span>
+        <p>9:00 AM - 5:00 PM</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const toggleBtn = document.getElementById("toggleChat");
+    const chatArea = document.getElementById("chatArea");
+    const chatPlaceholder = document.getElementById("chatPlaceholder");
+    const messagesDiv = document.getElementById("messages");
+    const input = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+
+    toggleBtn.addEventListener("click", () => {
+      const isVisible = chatArea.style.display === "flex";
+      chatArea.style.display = isVisible ? "none" : "flex";
+      chatPlaceholder.style.display = isVisible ? "block" : "none";
+      toggleBtn.textContent = isVisible ? "Ask Assistant" : "Close Chat";
+      if (!isVisible) input.focus();
+    });
+
+    function addMessage(content, isUser = false) {
+      const msg = document.createElement("div");
+      msg.className = "message " + (isUser ? "user" : "bot");
+      msg.textContent = content;
+      messagesDiv.appendChild(msg);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    function getBotResponse(text) {
+      const lower = text.toLowerCase();
+      if (lower.includes("library")) {
+        return "📚 The Library is open today until 2 AM. Need help finding a book?";
+      } else if (lower.includes("food") || lower.includes("dining") || lower.includes("cafeteria")) {
+        return "🍽 Dining options: Main Cafeteria (7AM–9PM), Café (8AM–6PM). Vegetarian options available.";
+      } else if (lower.includes("store")) {
+        return "🏪 The Campus Store is closed now. Hours: 8AM–7PM.";
+      } else if (lower.includes("gym")) {
+        return "🏋‍♂ The Gym is open from 6AM to 10PM. Don't forget your student ID!";
+      } else if (lower.includes("admin")) {
+        return "📝 Admin Office is open 9AM–5PM (Mon–Fri). Bring your documents for any procedures.";
+      } else if (lower.includes("schedule") || lower.includes("class")) {
+        return "📆 Check your class schedule on the student portal or ask your department office.";
+      } else {
+        return "I can help with Dining, Library, Gym, Admin, and Schedules. Try asking about those!";
+      }
+    }
+
+    function sendMessage() {
+      const text = input.value.trim();
+      if (!text) return;
+      addMessage(text, true);
+      input.value = "";
+      setTimeout(() => {
+        addMessage(getBotResponse(text));
+      }, 700);
+    }
+
+    sendBtn.addEventListener("click", sendMessage);
+    input.addEventListener("keydown", function(e){
+      if(e.key === "Enter") sendMessage();
+    });
+  </script>
+</body>
+</html>
